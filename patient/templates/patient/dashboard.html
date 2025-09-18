@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome, {{ patient.name }}</h2>
+
+<h4>Your Appointments</h4>
+<table class="table table-bordered">
+  <tr><th>Date</th><th>Time</th><th>Doctor</th><th>Status</th></tr>
+  {% for appt in appointments %}
+    <tr>
+      <td>{{ appt.appointment_date }}</td>
+      <td>{{ appt.appointment_time }}</td>
+      <td>{{ appt.doctor.user.get_full_name }}</td>
+      <td>{{ appt.status }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="4">No appointments found.</td></tr>
+  {% endfor %}
+</table>
+
+<h4>Your Prescriptions</h4>
+<ul>
+  {% for p in prescriptions %}
+    <li>{{ p.date }} - {{ p.medication }}</li>
+ {% empty %}
+    <li>No prescriptions yet.</li>
+  {% endfor %}
+</ul>
+
+<h4>Your Bills</h4>
+<ul>
+  {% for bill in bills %}
+    <li>{{ bill.date }} - ₹{{ bill.amount }} - {{ bill.paid|yesno:"Paid,Unpaid" }}</li>
+  {% empty %}
+    <li>No billing records.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

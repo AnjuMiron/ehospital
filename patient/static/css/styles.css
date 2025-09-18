@@ -1,0 +1,46 @@
+/* Remove global background image from all pages */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* ✅ Apply background image only on login page */
+.login-page {
+  background: url("../images/hospital_bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Style the navigation bar */
+.navbar {
+  background-color: red;
+}
+
+.navbar-brand,
+.nav-link {
+  color: white !important;
+}
+.nav-link:hover {
+  color: #cce5ff !important;
+}
+
+/* Style the dashboard cards */
+.card {
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Add some color to specific elements */
+.btn-primary {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+
+.btn-primary:hover {
+  background-color: #218838;
+  border-color: #1e7e34;
+}

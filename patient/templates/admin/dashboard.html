@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<a href="{% url 'add_resource' %}" class="btn btn-primary">➕ Add Resource</a>
+
+<ul>
+  <li>Total Patients: {{ total_patients }}</li>
+  <li>Total Doctors: {{ total_doctors }}</li>
+  <li>Total Appointments: {{ total_appointments }}</li>
+  <li>Total Bills: {{ total_bills }}</li>
+  <li>Unpaid Bills: {{ unpaid_bills }}</li>
+</ul>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Doctor Dashboard</h2>
+
+<div class="table-responsive">
+  <table class="table table-bordered table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>Patient</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appt in appointments %}
+        <tr>
+          <td>{{ appt.patient.name }}</td>
+          <td>{{ appt.appointment_date|date:"M d, Y" }}</td>
+          <td>{{ appt.appointment_time|time:"H:i" }}</td>
+          <td>
+            <span class="badge
+              {% if appt.status == 'Confirmed' %}bg-success
+              {% elif appt.status == 'Pending' %}bg-warning text-dark
+              {% elif appt.status == 'Cancelled' %}bg-danger
+              {% else %}bg-secondary{% endif %}">
+              {{ appt.status }}
+            </span>
+          </td>
+</tr>
+      {% empty %}
+        <tr><td colspan="4" class="text-center text-muted">No appointments scheduled.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

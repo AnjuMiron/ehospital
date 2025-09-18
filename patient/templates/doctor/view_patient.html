@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Patient: {{ patient.name }}</h2>
+
+<h4>Prescriptions</h4>
+<ul>
+  {% for p in prescriptions %}
+    <li>{{ p.date }} - {{ p.medication }}</li>
+  {% empty %}
+    <li>No prescriptions yet.</li>
+  {% endfor %}
+</ul>
+
+<h4>Treatments</h4>
+<ul>
+  {% for t in treatments %}
+    <li>{{ t.date }} - {{ t.diagnosis }}</li>
+  {% empty %}
+    <li>No treatments recorded.</li>
+  {% endfor %}
+</ul>
+<a href="{% url 'add_prescription' patient.id %}" class="btn btn-success">Add Prescription</a>
+<a href="{% url 'add_treatment' patient.id %}" class="btn btn-info">Add Treatment</a>
+{% endblock %}

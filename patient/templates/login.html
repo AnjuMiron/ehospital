@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block body_class %}login-page{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 bg-white bg-opacity-75 p-4 rounded shadow">
+    <h2 class="mb-4 text-center">Login to E-Hospital</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="id_username" class="form-label">Username</label>
+        <input type="text" name="username" class="form-control" id="id_username" required>
+      </div>
+      <div class="mb-3">
+        <label for="id_password" class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" id="id_password" required>
+      </div>
+      {% if form.errors %}
+        <div class="alert alert-danger">
+          Invalid username or password. Please try again.
+        </div>
+      {% endif %}
+      <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+
+    <div class="text-center mt-4">
+      <a href="{% url 'patient_register' %}" class="btn btn-outline-success w-100">
+        New Patient? Register Here
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
